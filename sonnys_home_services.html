@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonny's Home Services | Lake Nona & St. Cloud, FL</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #C98B2A; --gold-light: #F5E6C8; --gold-dark: #8B5E1A;
+    --navy: #1B2D45; --navy-light: #2D4A6E; --cream: #FDFAF4;
+    --text: #1B2D45; --muted: #6B7280; --white: #FFFFFF; --radius: 12px;
+  }
+  body { font-family: 'DM Sans', sans-serif; color: var(--text); background: var(--cream); line-height: 1.6; }
+
+  /* NAV */
+  nav { background: var(--navy); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 64px; position: sticky; top: 0; z-index: 100; }
+  .logo { font-family: 'Fraunces', serif; color: var(--gold); font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+  .logo span { color: var(--white); font-weight: 400; }
+  nav ul { list-style: none; display: flex; gap: 28px; align-items: center; }
+  nav ul a { text-decoration: none; color: rgba(255,255,255,0.8); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  nav ul a:hover { color: var(--gold); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 8px 18px; border-radius: 8px; font-weight: 600 !important; }
+  .nav-cta:hover { background: #E09B35; }
+
+  /* HERO */
+  .hero { background: var(--navy); padding: 80px 2rem 90px; text-align: center; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; top: -60px; right: -60px; width: 320px; height: 320px; border-radius: 50%; background: rgba(201,139,42,0.08); }
+  .hero::after { content: ''; position: absolute; bottom: -80px; left: -40px; width: 240px; height: 240px; border-radius: 50%; background: rgba(201,139,42,0.06); }
+  .hero-badge { display: inline-block; background: rgba(201,139,42,0.15); border: 1px solid rgba(201,139,42,0.3); color: var(--gold); font-size: 12px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 16px; border-radius: 100px; margin-bottom: 24px; }
+  .hero h1 { font-family: 'Fraunces', serif; color: var(--white); font-size: clamp(36px,5vw,58px); font-weight: 700; line-height: 1.15; margin-bottom: 20px; position: relative; z-index: 1; }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero p { color: rgba(255,255,255,0.7); font-size: 18px; max-width: 500px; margin: 0 auto 36px; position: relative; z-index: 1; }
+  .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .btn-primary { background: var(--gold); color: var(--navy); padding: 14px 28px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: #E09B35; transform: translateY(-1px); }
+  .btn-outline { background: transparent; color: var(--white); padding: 14px 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.3); font-weight: 500; font-size: 15px; text-decoration: none; transition: border-color 0.2s, background 0.2s; }
+  .btn-outline:hover { border-color: rgba(255,255,255,0.6); background: rgba(255,255,255,0.05); }
+
+  /* TRUST STRIP */
+  .trust-strip { background: var(--gold); padding: 16px 2rem; display: flex; justify-content: center; gap: clamp(24px,4vw,60px); flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 8px; color: var(--navy); font-weight: 600; font-size: 14px; }
+  .trust-icon { font-size: 18px; }
+
+  /* SECTIONS */
+  .section { padding: 72px 2rem; max-width: 1100px; margin: 0 auto; }
+  .section-label { font-size: 12px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-dark); margin-bottom: 10px; }
+  .section-title { font-family: 'Fraunces', serif; font-size: clamp(28px,4vw,40px); font-weight: 700; line-height: 1.2; margin-bottom: 14px; color: var(--navy); }
+  .section-sub { color: var(--muted); font-size: 16px; max-width: 520px; margin-bottom: 48px; }
+
+  /* SERVICES */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .service-card { background: var(--white); border: 1px solid rgba(27,45,69,0.08); border-radius: var(--radius); padding: 28px 24px; transition: box-shadow 0.2s, transform 0.2s; }
+  .service-card:hover { box-shadow: 0 8px 28px rgba(27,45,69,0.10); transform: translateY(-2px); }
+  .service-icon { font-size: 32px; margin-bottom: 16px; display: block; }
+  .service-card h3 { font-weight: 600; font-size: 16px; margin-bottom: 8px; color: var(--navy); }
+  .service-card p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+  /* WHY US */
+  .why-section { background: var(--navy); padding: 72px 2rem; }
+  .why-inner { max-width: 1100px; margin: 0 auto; }
+  .why-section .section-label { color: var(--gold); }
+  .why-section .section-title { color: var(--white); }
+  .why-section .section-sub { color: rgba(255,255,255,0.6); }
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .why-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: var(--radius); padding: 24px; }
+  .why-num { font-family: 'Fraunces', serif; font-size: 36px; font-weight: 700; color: var(--gold); line-height: 1; margin-bottom: 8px; }
+  .why-card h4 { color: var(--white); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .why-card p { color: rgba(255,255,255,0.55); font-size: 13px; line-height: 1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .testimonial { background: var(--white); border: 1px solid rgba(27,45,69,0.08); border-radius: var(--radius); padding: 28px 24px; }
+  .stars { color: var(--gold); font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+  .testimonial p { font-size: 15px; color: var(--text); line-height: 1.65; margin-bottom: 18px; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--gold-light); display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px; color: var(--gold-dark); flex-shrink: 0; }
+  .reviewer-name { font-weight: 600; font-size: 14px; color: var(--navy); }
+  .reviewer-loc { font-size: 12px; color: var(--muted); }
+
+  /* CTA */
+  .cta-banner { background: var(--gold); padding: 60px 2rem; text-align: center; }
+  .cta-banner h2 { font-family: 'Fraunces', serif; font-size: clamp(26px,4vw,38px); font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+  .cta-banner p { color: var(--navy); font-size: 17px; margin-bottom: 30px; opacity: 0.75; }
+  .cta-phone { font-size: 30px; font-family: 'Fraunces', serif; font-weight: 700; color: var(--navy); display: block; margin-bottom: 6px; text-decoration: none; }
+  .cta-area { font-size: 13px; color: var(--navy); opacity: 0.6; margin-bottom: 28px; }
+  .btn-navy { background: var(--navy); color: var(--white); padding: 14px 32px; border-radius: 10px; font-weight: 600; font-size: 15px; text-decoration: none; display: inline-block; transition: background 0.2s; }
+  .btn-navy:hover { background: var(--navy-light); }
+
+  /* FOOTER */
+  footer { background: #111C2D; padding: 40px 2rem; text-align: center; }
+  footer .logo { font-size: 18px; display: block; margin-bottom: 10px; }
+  footer p { color: rgba(255,255,255,0.4); font-size: 13px; line-height: 1.8; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 600px) {
+    nav ul { gap: 14px; }
+    nav ul li:not(:last-child) { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Sonny's <span>Home Services</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="tel:4079109102" class="nav-cta">Call Now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">Lake Nona & St. Cloud, FL</div>
+  <h1>Your Home,<br><em>Taken Care Of.</em></h1>
+  <p>Friendly, reliable handyman and home services for the Lake Nona and St. Cloud area. No job too small.</p>
+  <div class="hero-actions">
+    <a href="tel:4079109102" class="btn-primary">📞 Call (407) 910-9102</a>
+    <a href="#services" class="btn-outline">See What We Do</a>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-item"><span class="trust-icon">✅</span> Licensed & Insured</div>
+  <div class="trust-item"><span class="trust-icon">⚡</span> Fast Response Time</div>
+  <div class="trust-item"><span class="trust-icon">💬</span> Free Estimates</div>
+  <div class="trust-item"><span class="trust-icon">📍</span> Local to Lake Nona & St. Cloud</div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-label">What We Do</div>
+  <h2 class="section-title">One call for all your home needs</h2>
+  <p class="section-sub">From small repairs to full home projects — we handle it so you don't have to.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <span class="service-icon">🔨</span>
+      <h3>General Repairs</h3>
+      <p>Doors, windows, drywall, trim — the everyday fixes that pile up.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🎨</span>
+      <h3>Painting & Drywall</h3>
+      <p>Interior and exterior painting, patching, and finishing done right.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🚿</span>
+      <h3>Plumbing</h3>
+      <p>Faucets, fixtures, leaks, and small plumbing jobs handled quickly.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">💡</span>
+      <h3>Electrical</h3>
+      <p>Outlets, switches, ceiling fans, and light fixture installations.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🪟</span>
+      <h3>Carpentry</h3>
+      <p>Shelving, cabinets, furniture assembly, and wood repairs.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🧱</span>
+      <h3>Concrete Work</h3>
+      <p>Driveways, walkways, patios, steps, and crack repairs — poured and finished with care.</p>
+    </div>
+    <div class="service-card">
+      <span class="service-icon">🏡</span>
+      <h3>Odd Jobs & More</h3>
+      <p>Not sure if we do it? Just call — chances are we can help.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="why-inner">
+    <div class="section-label">Why Sonny's</div>
+    <h2 class="section-title">The neighbor you can call</h2>
+    <p class="section-sub">We're not a big franchise. We're your local team who actually picks up the phone.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">5★</div>
+        <h4>Consistently rated</h4>
+        <p>Our customers keep coming back and sending their neighbors our way.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">100%</div>
+        <h4>Satisfaction focus</h4>
+        <p>We don't leave until the job is done right and you're happy with it.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">Fast</div>
+        <h4>Quick scheduling</h4>
+        <p>No weeks-long wait. We work around your schedule, not the other way around.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-num">Local</div>
+        <h4>Community first</h4>
+        <p>We live here too. Your home and neighborhood matter to us personally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" id="reviews">
+  <div class="section-label">Reviews</div>
+  <h2 class="section-title">What neighbors are saying</h2>
+  <p class="section-sub">Real feedback from real homeowners in the Lake Nona and St. Cloud community.</p>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Sonny came out the same day I called and fixed my leaky faucet and a busted door hinge. Super friendly, very fair pricing. Highly recommend!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">MR</div>
+        <div>
+          <div class="reviewer-name">Maria R.</div>
+          <div class="reviewer-loc">Lake Nona, FL</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Finally found a handyman who actually shows up when they say they will. Got our bathroom repainted and it looks brand new. Great work!"</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">DJ</div>
+        <div>
+          <div class="reviewer-name">David J.</div>
+          <div class="reviewer-loc">St. Cloud, FL</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <div class="stars">★★★★★</div>
+      <p>"Had a list of small things around the house I kept putting off. Sonny knocked them all out in one visit. Honest, professional, and easy to work with."</p>
+      <div class="reviewer">
+        <div class="reviewer-avatar">TL</div>
+        <div>
+          <div class="reviewer-name">Tracy L.</div>
+          <div class="reviewer-loc">Lake Nona, FL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-banner">
+  <h2>Ready to get it done?</h2>
+  <p>Give us a call or text — we'll get you a free estimate.</p>
+  <a href="tel:4079109102" class="cta-phone">(407) 910-9102</a>
+  <div class="cta-area">Serving Lake Nona & St. Cloud, Florida</div>
+  <a href="tel:4079109102" class="btn-navy">Call or Text Now</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Sonny's <span style="color:rgba(255,255,255,0.5);font-weight:400">Home Services</span></span>
+  <p>
+    Serving Lake Nona & St. Cloud, FL<br>
+    <a href="tel:4079109102">(407) 910-9102</a><br><br>
+    © 2025 Sonny's Home Services. All rights reserved.
+  </p>
+</footer>
+
+</body>
+</html>
